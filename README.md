@@ -148,15 +148,38 @@ This application includes several performance optimizations:
 
 ## 🚢 Deployment
 
-The application can be deployed to various platforms:
+The application can be deployed to various platforms.
 
-### Vercel (Recommended)
+### Deploying to Vercel
 
-```bash
-npm install -g vercel
-vercel login
-vercel
-```
+Vercel is the recommended platform for deploying Next.js applications. Follow these steps to deploy your GitHub Star Tracker:
+
+1.  **Connect your GitHub Repository:**
+    *   Go to your Vercel dashboard or sign up if you don't have an account.
+    *   Click on "Add New..." and select "Project".
+    *   Import your GitHub repository where the project code is hosted.
+
+2.  **Project Configuration:**
+    *   Vercel should automatically detect that this is a Next.js project and set the "Framework Preset" to "Next.js".
+    *   Most settings will be configured automatically. If prompted for the "Build Command", you can use `next build` or leave it as the default if pre-filled. The "Output Directory" should typically be `.next`.
+
+3.  **Configure Environment Variables:**
+    In your Vercel project settings (under "Settings" > "Environment Variables"), add the following variables:
+
+    *   `CLICKHOUSE_URL`: The connection string for your ClickHouse database.
+        *   Example format: `clickhouse://user:password@host:port/database` or `http://user:password@host:port/database` (ensure your ClickHouse instance is accessible from Vercel).
+    *   `MONGODB_URL`: The connection string for your MongoDB database.
+        *   Example format: `mongodb+srv://user:password@clusteruri/dbname`
+    *   `AUTH_SECRET`: A secret key for NextAuth.js to sign tokens and cookies. You can generate a strong secret using:
+        ```bash
+        openssl rand -hex 32
+        ```
+    *   `GITHUB_ID`: Your GitHub OAuth application ID.
+    *   `GITHUB_SECRET`: Your GitHub OAuth application secret.
+
+4.  **Deploy:**
+    *   After configuring the environment variables, Vercel will build and deploy your project.
+    *   Vercel will automatically redeploy your application whenever you push new commits to the connected GitHub branch (e.g., `main` or `master`).
 
 ### Traditional VPS
 

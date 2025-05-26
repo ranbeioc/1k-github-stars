@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "next.config.mjs",
+      "use": "@vercel/next"
+    }
+  ],
+  "env": {
+    "CLICKHOUSE_URL": "@clickhouse_url",
+    "MONGODB_URL": "@mongodb_url",
+    "AUTH_SECRET": "@auth_secret",
+    "GITHUB_ID": "@github_id",
+    "GITHUB_SECRET": "@github_secret"
+  }
+}

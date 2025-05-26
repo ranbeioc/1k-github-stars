@@ -13,10 +13,16 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  output: 'standalone',
   images: {
     unoptimized: true,
+    domains: ['avatars.githubusercontent.com', 'github.com'],
+    formats: ['image/avif', 'image/webp'],
   },
   experimental: {
+    serverActions: {
+      allowedOrigins: ['localhost:3000', '127.0.0.1:3000', '1kgithub.com']
+    },
     webpackBuildWorker: true,
     parallelServerBuildTraces: true,
     parallelServerCompiles: true,
