@@ -7,10 +7,10 @@
     }
   ],
   "env": {
-    "CLICKHOUSE_URL": "@clickhouse_url",
-    "MONGODB_URL": "@mongodb_url",
-    "AUTH_SECRET": "@auth_secret",
-    "GITHUB_ID": "@github_id",
-    "GITHUB_SECRET": "@github_secret"
+    "CLICKHOUSE_URL": "@CLICKHOUSE_URL",
+    "MONGODB_URL": "@MONGODB_URL",
+    "AUTH_SECRET": "@AUTH_SECRET",
+    "GITHUB_ID": "@GITHUB_ID",
+    "GITHUB_SECRET": "@GITHUB_SECRET"
   }
 }
